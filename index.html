@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>For Varsha — a little forever</title>
+    <meta name="theme-color" content="#0e0a14" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Manrope:wght@300;400;500&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0e0a14;
+        --glass: rgba(255, 255, 255, 0.06);
+        --line: rgba(255, 190, 215, 0.22);
+        --rose: #ff8fb1;
+        --wine: #6a2145;
+        --gold: #f6e3c8;
+        --lilac: #b9a3ff;
+        --text: #fbeef2;
+        --muted: #cbb6c4;
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --ink: #0e0a14;
+          --text: #fbeef2;
+        }
+      }
+      :root[data-theme="dark"] {
+        --ink: #0e0a14;
+        --text: #fbeef2;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      *,
+      *:before,
+      *:after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--text);
+        font-family: "Manrope", system-ui, sans-serif;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--rose);
+        outline-offset: 3px;
+      }
+      /* aurora + cursor glow */
+      .aurora {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .aurora i {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.5;
+        animation: drift 22s ease-in-out infinite alternate;
+      }
+      .aurora i:nth-child(1) {
+        width: 55vmax;
+        height: 55vmax;
+        background: var(--wine);
+        left: -15vmax;
+        top: -10vmax;
+      }
+      .aurora i:nth-child(2) {
+        width: 40vmax;
+        height: 40vmax;
+        background: #3b2a7a;
+        right: -10vmax;
+        top: 30vh;
+        animation-delay: -8s;
+      }
+      .aurora i:nth-child(3) {
+        width: 35vmax;
+        height: 35vmax;
+        background: #8a2f5a;
+        left: 20vw;
+        bottom: -18vmax;
+        animation-delay: -15s;
+      }
+      @keyframes drift {
+        to {
+          transform: translate(8vmax, 6vmax) scale(1.15);
+        }
+      }
+      #glow {
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        margin: -210px 0 0 -210px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 143, 177, 0.2),
+          transparent 65%
+        );
+        pointer-events: none;
+        z-index: 1;
+        left: 50%;
+        top: 40%;
+        transition:
+          left 0.25s,
+          top 0.25s;
+      }
+      #hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        overflow: hidden;
+      }
+      .fly {
+        position: absolute;
+        color: var(--rose);
+        animation: fly var(--d) ease-out forwards;
+      }
+      @keyframes fly {
+        to {
+          transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.4);
+          opacity: 0;
+        }
+      }
+      main {
+        position: relative;
+        z-index: 2;
+      }
+      section {
+        padding: 110px 6%;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif;
+        font-weight: 300;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(38px, 6vw, 68px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+      h2 em,
+      h1 em {
+        font-style: italic;
+        color: var(--rose);
+        font-weight: 300;
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 520px;
+        font-size: 15px;
+      }
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      /* intro */
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: var(--ink);
+        transition:
+          opacity 1.2s,
+          visibility 1.2s;
+        padding: 24px;
+      }
+      #intro.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #intro .script {
+        font:
+          clamp(56px, 13vw, 120px)/1 "Great Vibes",
+          cursive;
+        color: #ffd9e6;
+        text-shadow: 0 0 40px rgba(255, 120, 170, 0.45);
+        animation: rise 1.6s both;
+      }
+      #intro p {
+        color: var(--muted);
+        margin: 10px 0 34px;
+        animation: rise 1.6s 0.4s both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(26px);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      .btn {
+        border: 1px solid var(--rose);
+        background: rgba(255, 143, 177, 0.1);
+        padding: 14px 30px;
+        border-radius: 99px;
+        letter-spacing: 0.04em;
+        transition: 0.3s;
+        animation: rise 1.6s 0.8s both;
+      }
+      .btn:hover {
+        background: var(--rose);
+        color: #2a0f1c;
+        box-shadow: 0 0 40px rgba(255, 143, 177, 0.5);
+      }
+      /* hero */
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        padding-top: 80px;
+      }
+      .hero h1 {
+        font-size: clamp(54px, 11vw, 150px);
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+      }
+      .hero h1 .l {
+        display: block;
+        overflow: hidden;
+      }
+      .hero h1 .l span {
+        display: inline-block;
+        transform: translateY(110%);
+        transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      body.in .hero h1 .l span {
+        transform: none;
+      }
+      body.in .hero h1 .l:nth-child(2) span {
+        transition-delay: 0.25s;
+      }
+      body.in .hero h1 .l:nth-child(3) span {
+        transition-delay: 0.5s;
+      }
+      .hero .lead {
+        margin-top: 28px;
+        opacity: 0;
+        transition: opacity 1.6s 1.2s;
+      }
+      body.in .hero .lead {
+        opacity: 1;
+      }
+      .counter {
+        margin-top: 40px;
+        padding: 22px 26px;
+        display: flex;
+        gap: clamp(16px, 4vw, 38px);
+        flex-wrap: wrap;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 1.6s 1.6s;
+      }
+      body.in .counter {
+        opacity: 1;
+      }
+      .counter b {
+        display: block;
+        font:
+          300 clamp(30px, 5vw, 46px)/1 "Fraunces",
+          serif;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+      .counter small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .counter .note {
+        flex-basis: 100%;
+        font-size: 13px;
+        color: var(--gold);
+        padding-top: 4px;
+      }
+      .beat {
+        -webkit-touch-callout: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      @media (hover: none) {
+        #glow {
+          display: none;
+        }
+      }
+      /* letter */
+      .letter {
+        padding: clamp(28px, 6vw, 70px);
+        margin-top: 44px;
+        max-width: 760px;
+      }
+      .letter p {
+        font:
+          300 clamp(21px, 2.7vw, 28px)/1.6 "Fraunces",
+          serif;
+        margin: 0 0 20px;
+        color: #f6dfe7;
+      }
+      .sign {
+        font:
+          46px "Great Vibes",
+          cursive;
+        color: var(--rose);
+        margin-top: 26px;
+      }
+      /* memories */
+      .mem {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 48px;
+      }
+      .card {
+        position: relative;
+        aspect-ratio: 3/4;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: linear-gradient(160deg, #5a2246, #1c1230);
+        text-align: left;
+        padding: 0;
+        transition: transform 0.5s;
+      }
+      .card:nth-child(2) {
+        margin-top: 34px;
+        background: linear-gradient(160deg, #41307d, #1a1030);
+      }
+      .card:nth-child(3) {
+        background: linear-gradient(160deg, #8a3a5c, #21122c);
+      }
+      .card:hover {
+        transform: translateY(-8px) rotate(-0.8deg);
+      }
+      .card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .card .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 70px 22px 22px;
+        background: linear-gradient(transparent, rgba(14, 10, 20, 0.92));
+      }
+      .card h3 {
+        font-size: 30px;
+      }
+      .card p {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: #e6cfda;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 22px;
+      }
+      /* open when */
+      .when {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 46px;
+      }
+      .env {
+        padding: 26px;
+        text-align: left;
+        min-height: 210px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          background 0.4s,
+          transform 0.4s;
+      }
+      .env:hover {
+        transform: translateY(-6px);
+      }
+      .env .t {
+        font:
+          italic 300 26px/1.2 "Fraunces",
+          serif;
+        color: var(--gold);
+      }
+      .env .m {
+        font:
+          300 18px/1.6 "Fraunces",
+          serif;
+        margin-top: 14px;
+        color: #f6dfe7;
+        display: none;
+      }
+      .env.open {
+        background: rgba(255, 143, 177, 0.12);
+      }
+      .env.open .m {
+        display: block;
+      }
+      .env.open .o {
+        display: none;
+      }
+      .env .o {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      /* promise + final */
+      .promise {
+        text-align: center;
+        padding-top: 60px;
+      }
+      .promise h2 {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .final {
+        text-align: center;
+        padding-bottom: 140px;
+      }
+      .beat {
+        width: 150px;
+        height: 150px;
+        margin: 40px auto 10px;
+        border-radius: 50%;
+        border: 1px solid var(--rose);
+        background: radial-gradient(
+          circle,
+          rgba(255, 143, 177, 0.35),
+          transparent 70%
+        );
+        font-size: 62px;
+        color: var(--rose);
+        display: grid;
+        place-items: center;
+        animation: beat 1.6s infinite;
+        touch-action: manipulation;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.14);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.08);
+        }
+      }
+      .secret {
+        max-width: 620px;
+        margin: 30px auto 0;
+        font:
+          300 clamp(22px, 3vw, 30px)/1.55 "Fraunces",
+          serif;
+        color: #ffe5ed;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition:
+          max-height 1.6s,
+          opacity 1.6s;
+      }
+      .secret.show {
+        max-height: 520px;
+        opacity: 1;
+      }
+      footer {
+        text-align: center;
+        padding: 30px;
+        color: var(--muted);
+        font-size: 12px;
+        border-top: 1px solid var(--line);
+        position: relative;
+        z-index: 2;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.9s,
+          transform 0.9s;
+      }
+      .rv.v {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 760px) {
+        section {
+          padding: 72px 6%;
+        }
+        .hero {
+          padding-top: 60px;
+        }
+        .hero h1 {
+          font-size: clamp(46px, 14vw, 80px);
+        }
+        .counter {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+          padding: 18px 12px;
+          width: 100%;
+          text-align: center;
+        }
+        .counter b {
+          font-size: 26px;
+        }
+        .counter small {
+          font-size: 11px;
+        }
+        .counter .note {
+          grid-column: 1/-1;
+        }
+        .letter {
+          padding: 26px 22px;
+        }
+        .letter p {
+          font-size: 20px;
+        }
+        .beat {
+          width: 130px;
+          height: 130px;
+        }
+        .btn {
+          width: 100%;
+          max-width: 300px;
+        }
+        .mem,
+        .when {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          aspect-ratio: 4/5;
+        }
+        .card:nth-child(2) {
+          margin-top: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .rv,
+        .hero .lead,
+        .counter {
+          opacity: 1;
+          transform: none;
+        }
+        .hero h1 .l span {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro">
+      <div>
+        <div class="script">For my Vaava♥</div>
+        <p>I made something small, with my whole heart.</p>
+        <button class="btn" id="enter">Open your surprise ♡</button>
+      </div>
+    </div>
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <div id="glow"></div>
+    <div id="hearts"></div>
+    <main>
+      <section class="hero">
+        <h1>
+          <span class="l"><span>My favourite</span></span
+          ><span class="l"
+            ><span><em>hello,</em></span></span
+          ><span class="l"><span>and my best</span></span
+          ><span class="l"
+            ><span><em>forever.</em></span></span
+          >
+        </h1>
+        <p class="lead">
+          Out of all the places, people and possibilities in this world, somehow
+          my heart found you.
+        </p>
+        <div class="glass counter" aria-live="off">
+          <div><b id="cd">–</b><small>days</small></div>
+          <div><b id="ch">–</b><small>hours</small></div>
+          <div><b id="cm">–</b><small>minutes</small></div>
+          <div><b id="cs">–</b><small>seconds</small></div>
+          <div class="note" id="note"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="rv">
+          <h2>If my heart could <em>speak…</em></h2>
+        </div>
+        <div class="glass letter rv">
+          <p>My love,</p>
+          <p>
+            Sometimes I wonder how one person can become such a beautiful part
+            of another person’s everyday life. Then I think of you, and it all
+            makes sense.
+          </p>
+          <p>
+            You make ordinary moments feel like memories I want to keep forever.
+            Your smile, your dreams, your little ways of being you — I cherish
+            them more than I can explain.
+          </p>
+          <p>
+            Even when miles sit between us, you are never far from my thoughts.
+            I don’t need a perfect story. I just want a real one, with you:
+            choosing each other, learning, laughing and growing.
+          </p>
+          <p>
+            And if life gives me a thousand tomorrows, I hope I get to spend
+            them loving you.
+          </p>
+          <div class="sign">Yours, always ♥</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="rv">
+          <h2>A thousand little <em>forevers.</em></h2>
+          <p class="lead" style="margin-top: 18px">
+            One day we’ll look back and realise the small moments were the big
+            ones all along.
+          </p>
+        </div>
+        <div class="mem">
+          <article class="card rv">
+            <div class="cap">
+              <h3>The beginning</h3>
+              <p>
+                One hello. A thousand butterflies. A story neither of us knew
+                was waiting.
+              </p>
+            </div>
+          </article>
+          <article class="card rv">
+            <div class="cap">
+              <h3>Our own world</h3>
+              <p>
+                Little jokes, long conversations and the comfort of being
+                understood.
+              </p>
+            </div>
+          </article>
+          <article class="card rv">
+            <div class="cap">
+              <h3>Still choosing you</h3>
+              <p>Every day, every season, every version of us. Still you.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="center" style="text-align: center">
+        <div class="rv">
+          <h2>Open when you <em>need me.</em></h2>
+          <p class="lead" style="margin: 18px auto 0">
+            Little notes for the days I can’t be right next to you.
+          </p>
+        </div>
+        <div class="when">
+          <button class="glass env rv">
+            <span class="t">…you miss me</span
+            ><span class="m"
+              >Close your eyes. I’m exactly one thought away, and I’m smiling
+              because of you.</span
+            ><span class="o">Tap to open</span>
+          </button>
+          <button class="glass env rv">
+            <span class="t">…you doubt yourself</span
+            ><span class="m"
+              >You are far more wonderful than you let yourself believe. I see
+              it every single day.</span
+            ><span class="o">Tap to open</span>
+          </button>
+          <button class="glass env rv">
+            <span class="t">…you can’t sleep</span
+            ><span class="m"
+              >Imagine my hand in yours. Breathe slow. Tomorrow we get one day
+              closer.</span
+            ><span class="o">Tap to open</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="promise rv">
+        <h2>
+          Miles apart, but my heart is always <em>right there with you.</em>
+        </h2>
+        <p class="lead" style="margin: 26px auto 0">
+          Until the next hug, the next laugh, and the next time I get to look
+          into your eyes, keep a little piece of my heart with you.
+        </p>
+      </section>
+
+      <section class="final">
+        <div class="rv">
+          <h2>Ready for <em>forever?</em></h2>
+          <p class="lead" style="margin: 18px auto 0">
+            Hold your finger on the heart, and feel mine.
+          </p>
+          <button class="beat" id="beat" aria-label="Reveal one last secret">
+            ♥
+          </button>
+          <div class="secret" id="secret">
+            If I had to live this life all over again, I’d still hope to find
+            you. Not because our story is perfect, but because you’re the person
+            I want beside me while we make it ours. I love you, Vavee. ♥
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>Made with love, only for Vavee ♡</footer>
+    <script>
+      /* ===== ADD YOUR PHOTOS HERE =====
+   Put your 3 photos in a folder called "photos" next to this HTML file, then write their names below.
+   Order = card 1 (The beginning), card 2 (Our own world), card 3 (Still choosing you).
+   Leave '' to keep the pretty gradient with no photo.
+   For a single shareable file, you can also paste a base64 data URL instead of a file path. */
+      const PHOTOS = ["./1.jpeg", "./2.jpeg", "./3.jpeg"];
+      /* ================================= */
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+      // entrance
+      $("#enter").addEventListener("click", () => {
+        $("#intro").classList.add("hide");
+        setTimeout(() => document.body.classList.add("in"), 300);
+        burst(innerWidth / 2, innerHeight / 2, 18);
+      });
+      // scroll reveal
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("v");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15 },
+      );
+      $$(".rv").forEach((el) => io.observe(el));
+      // cursor glow
+      addEventListener("pointermove", (e) => {
+        const g = $("#glow");
+        g.style.left = e.clientX + "px";
+        g.style.top = e.clientY + "px";
+      });
+      // hearts
+      function burst(x, y, n) {
+        const h = $("#hearts");
+        for (let i = 0; i < n; i++) {
+          const s = document.createElement("span");
+          s.className = "fly";
+          s.textContent = Math.random() > 0.3 ? "♥" : "♡";
+          s.style.cssText = `left:${x}px;top:${y}px;font-size:${14 + Math.random() * 22}px;--x:${(Math.random() - 0.5) * 340}px;--y:${-80 - Math.random() * 320}px;--r:${(Math.random() - 0.5) * 120}deg;--d:${1.6 + Math.random() * 1.4}s`;
+          h.appendChild(s);
+          setTimeout(() => s.remove(), 3200);
+        }
+      }
+      // counter
+      const START = new Date("2025-12-12T00:00:00"),
+        YEAR = new Date("2026-12-12T00:00:00");
+      function tick() {
+        const now = Date.now();
+        let ms = Math.max(0, now - START.getTime());
+        const s = Math.floor(ms / 1000);
+        $("#cd").textContent = Math.floor(s / 86400);
+        $("#ch").textContent = Math.floor((s % 86400) / 3600);
+        $("#cm").textContent = Math.floor((s % 3600) / 60);
+        $("#cs").textContent = s % 60;
+        const left = YEAR.getTime() - now;
+        $("#note").textContent =
+          left > 0
+            ? "Together since 12 December 2025 · our first year is in " +
+              Math.ceil(left / 3600000) +
+              " hours ♡"
+            : "Together since 12 December 2025 · happy anniversary, my love ♡";
+      }
+      tick();
+      setInterval(tick, 1000);
+      // photo cards (set in PHOTOS at the top of this script)
+      PHOTOS.forEach((src, i) => {
+        const c = $$(".card")[i];
+        if (!src || !c) return;
+        const im = document.createElement("img");
+        im.alt = "Our memory " + (i + 1);
+        im.onerror = () => im.remove();
+        im.src = src;
+        c.prepend(im);
+      });
+      // open-when notes
+      $$(".env").forEach((b) =>
+        b.addEventListener("click", (e) => {
+          b.classList.toggle("open");
+          burst(e.clientX, e.clientY, 6);
+        }),
+      );
+      // final heartbeat
+      let hold;
+      const beat = $("#beat");
+      function reveal() {
+        $("#secret").classList.add("show");
+        const r = beat.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 40);
+      }
+      beat.addEventListener("pointerdown", () => {
+        hold = setTimeout(reveal, 700);
+      });
+      ["pointerup", "pointerleave"].forEach((t) =>
+        beat.addEventListener(t, () => clearTimeout(hold)),
+      );
+      beat.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          reveal();
+        }
+      });
+    </script>
+  </body>
+</html>
